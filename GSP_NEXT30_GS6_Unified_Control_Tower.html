@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>GOLDSUN | GSP NEXT 30 GS6 – Unified Control Tower V10.44 – Group 07 LIVE · Group 08 Nguồn dữ liệu</title>
+<title>GOLDSUN | GSP NEXT 30 GS6 – Unified Control Tower V10.45 – Group 07 LIVE · Group 08 Nguồn dữ liệu</title>
 <style>
 :root{
   --dark:#035D30;--green:#035A28;--gold:#E2B624;--gold2:#FFFDE7;
@@ -1168,6 +1168,11 @@ window.GS6_G06_TO=(function(){
 .tk7 .tk7-tamc{color:#1d4ed8;font-weight:700}
 #bcsx .tk7 tr.tk7-tam-r td{background:#f8fafc}
 .tk7 .bx-legend .tk7-sw-tam{display:inline-block;width:14px;height:10px;border:1px dashed #475569;background:repeating-linear-gradient(45deg,#94a3b8 0 3px,#fff 3px 6px);vertical-align:middle;margin-right:4px}
+
+</style>
+<style id="g07-tien-khoan-tui-style">
+/* g07_tien_khoan_tui.css v1.0 · 01/12/2026 – khối Túi dùng chung class .tk7 (g07_tien_khoan.css, gồm cả v1.4 tạm tính) */
+.tk8 .bx-tbl small{color:#64748b;font-weight:400}
 
 </style>
 </head>
@@ -9903,7 +9908,7 @@ html,body{max-width:100vw!important;overflow-x:hidden!important;}
 
   // ---------- render ----------
   function render() {
-    var h = '<div class="bx-head"><div><h2 class="section-title" style="margin:0">07. Sản xuất hằng ngày – Sổ BCSX Túi · Khay · In <span class="bx-preview">V10.44</span></h2><div class="bx-sub">Nguồn: sổ ghi chép hằng ngày (Drive "BCSX 2026") → chuẩn hóa theo 10 quy tắc → dashboard. Dữ liệu tạo lúc ' + esc(RAW.meta.tao_luc) + '.</div></div><div class="bx-fresh">' + liveBadge() + freshness() + '</div></div>';
+    var h = '<div class="bx-head"><div><h2 class="section-title" style="margin:0">07. Sản xuất hằng ngày – Sổ BCSX Túi · Khay · In <span class="bx-preview">V10.45</span></h2><div class="bx-sub">Nguồn: sổ ghi chép hằng ngày (Drive "BCSX 2026") → chuẩn hóa theo 10 quy tắc → dashboard. Dữ liệu tạo lúc ' + esc(RAW.meta.tao_luc) + '.</div></div><div class="bx-fresh">' + liveBadge() + freshness() + '</div></div>';
     h += '<div class="bx-filters">' + filters() + '</div><div id="bx-body">';
     h += ST.tab === 'tong' ? viewTong() : ST.tab === 'nguon' ? viewNguon() : viewXu(ST.tab);
     h += '</div>';
@@ -10103,7 +10108,7 @@ html,body{max-width:100vw!important;overflow-x:hidden!important;}
    RAG (mục 7 CLAUDE.md): độ trễ = hôm nay − max(ngày dữ liệu, ngày đồng bộ OK gần nhất); ≤3 ngày Xanh, ≤7 Vàng, >7 hoặc lỗi kết nối Đỏ.
    Lưu ý: Google xuất CSV bỏ trống ô tiêu đề cột ngày → cột ngày xác định theo VỊ TRÍ cố định của file ERP. */
 (function () {
-  var BUILD = { version: 'V10.44', ngay: '01/12/2026' };
+  var BUILD = { version: 'V10.45', ngay: '01/12/2026' };
   var S_TKSX = '1-tJcoRxBSBtmi6oN1a4yovKU-FIOpVdMaw6m1m4l7Aw';
   var NGUON = [
     { id: 'p3', ten: 'TKSX – P3 Tổng hợp lệnh thao tác', dung: '00 · 02 (SX & OEE)', boi: 'Bravo SQL tự động 9h · 15h · 21h (sync_p3_bravo_gs6.py, REP_TK_THLTT, GS6 + PX Túi + PX Khay) · mất VPN → giữ nguyên', loai: 'Google Sheet', sheet: S_TKSX, tab: 'P3.Tổng hợp lệnh thao tác', cot: 43, cotTen: 'Ngày TK', log: 'NHAT_KY_DONG_BO' },
@@ -14438,6 +14443,292 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', batDau); else batDau();
   window.GS6_G07_TIEN_KHOAN = { ve: ve, theoNgay: theoNgay, nap: nap };
+})();
+
+</script>
+<script id="g07-tien-khoan-tui-js">
+/* === Group 07 · tab Túi – "💰 Tiền khoán làm được theo ngày" tổ máy túi GSQV2 (v1.0 · 01/12/2026 · V10.45) ===
+   Sinh tự động từ g07_tien_khoan.js v1.4 (tab In – gắn khối bền khi Group 07 dựng lại + tạm tính sổ BCSX) bằng _LAM_VIEC/tao_g07_tien_khoan_tui_PhienB.py – KHÔNG sửa tay, sửa script sinh.
+   Phạm vi (anh chốt 30/11/2026): máy túi tự động QD/QX/QL + Bế Dakiou (bế + kiểm sau bế) + xoắn dây + máy xả 1.
+   Công thức: SL đạt phiếu TK (P3 Bravo) × đơn giá thao tác Bravo (mã + thao tác + máy, hiệu lực mới nhất); đối chiếu bảng lương T10 khớp.
+   Dữ liệu LIVE: Sheet TKSX tab TIEN_KHOAN_TUI_JSON (04_DONG_BO_DU_LIEU/TIEN_KHOAN_TUI/sync_tien_khoan_tui_gs6.py);
+   bản xem trước nhúng window.GS6_TIEN_KHOAN_TUI = {meta, dg[], phieu[]}. Không có mốc lương Min (anh chốt: chưa hiện).
+*/
+(function () {
+  'use strict';
+  var SHEET = '1-tJcoRxBSBtmi6oN1a4yovKU-FIOpVdMaw6m1m4l7Aw', TAB = 'TIEN_KHOAN_TUI_JSON', XEM_TRUOC = !!window.GS6_TIEN_KHOAN_TUI;
+  var D = null, M = {}, MOC = 0, CONG = 26, P = [], MONTHS = [], MAYS = [], LOI = '', DANG = false, NAP_LUC = 0, NAP_TB = '', TAB_ON = false, LUC_BX = null, LOI_DB = null;
+  var ST = { m: '', d: '' };
+  try { var sv = JSON.parse(localStorage.getItem('gs6_g07_tien_khoan_tui') || '{}'); ST.m = sv.m || ''; } catch (e) {}
+  function save() { try { localStorage.setItem('gs6_g07_tien_khoan_tui', JSON.stringify({ m: ST.m })); } catch (e) {} }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function nf(v, d) { return (+v || 0).toLocaleString('vi-VN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function tr(v) { return (Math.round((+v || 0) / 1e4) / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }  // triệu đồng, 2 số lẻ
+  function dmy(s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) : ''; }
+  function dmyy(s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; }
+  function mLab(m) { return 'T' + (+m.slice(5, 7)) + '/' + m.slice(0, 4); }
+  var THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  function thu(s) { return THU[new Date(s + 'T00:00:00').getDay()]; }
+  var TEN_MAY = { 'QV2-MBE-01': 'Bế Dakiou', 'QV-THUCONG-06': 'Kiểm sau bế', 'QV2-MXD-01': 'Xoắn dây', 'QV2-QX-BTD': 'Quai xoắn BTĐ', 'QV2-MCC-0001': 'Máy xả 1' };
+  function may(s) { s = String(s || ''); return TEN_MAY[s] || s.replace('QV2-', ''); }
+
+  function nhanDL(d) {
+    D = d; M = D.meta || {}; MOC = +M.moc_min_ngay || 0; CONG = +M.cong_chuan || 26; P = D.phieu || []; MONTHS = []; MAYS = [];
+    P.forEach(function (p) { p.m = p.ngay.slice(0, 7); if (MONTHS.indexOf(p.m) < 0) MONTHS.push(p.m); if (MAYS.indexOf(p.may) < 0) MAYS.push(p.may); });
+    MONTHS.sort(); MAYS.sort(); MAYS.forEach(function (mm, i) { MAU[mm] = BANG_MAU[i % BANG_MAU.length]; });
+    if (MONTHS.indexOf(ST.m) < 0) ST.m = MONTHS[MONTHS.length - 1];
+  }
+  function hms(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); }
+  function nap(ep) {   // JSONP gviz – cùng cách Group 10 Tồn kho; ep = đọc lại dù đã có dữ liệu (nút Cập nhật / mở tab / 10 phút)
+    if (DANG || (D && !ep)) return; DANG = true; NAP_TB = ''; if (D) ve();
+    var cu = M.tao_luc || '';
+    var cb = 'gs6tk8_' + Math.random().toString(36).slice(2), sc = document.createElement('script'), xong = false;
+    var don = function () { try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); };
+    var to = setTimeout(function () { if (!xong) { xong = true; don(); DANG = false; LOI = 'Quá 60 giây chưa tải được Sheet tiền khoán'; ve(); } }, 60000);
+    window[cb] = function (p) {
+      if (xong) return; xong = true; clearTimeout(to); don(); DANG = false;
+      try {
+        var rows = (p && p.table && p.table.rows || []).map(function (r) { var c = (r.c || [])[0]; return c && c.v != null ? String(c.v) : ''; });
+        var h = (rows[0] || '').split(' ');
+        try { var b1 = ((p.table.rows[0] || {}).c || [])[1]; LOI_DB = b1 && b1.v ? JSON.parse(String(b1.v)) : null; } catch (e1) { LOI_DB = null; }   // v1.3: ô B1 = lượt đồng bộ lỗi
+        if (h[0] !== '#TIEN_KHOAN_TUI') throw new Error('Sheet chưa có dữ liệu tiền khoán máy túi (chạy sync_tien_khoan_tui_gs6.py --day)');
+        nhanDL(JSON.parse(rows.slice(1, 1 + (+h[2])).join(''))); LOI = ''; XEM_TRUOC = false; NAP_LUC = Date.now();
+        NAP_TB = !cu ? '' : cu === M.tao_luc ? 'Sheet chưa có lượt đồng bộ mới (dữ liệu vẫn tạo lúc ' + M.tao_luc + ')' : 'Đã nhận dữ liệu mới (tạo lúc ' + M.tao_luc + ')';
+      } catch (e) { LOI = 'Lỗi đọc dữ liệu tiền khoán: ' + e.message; }
+      ve();
+    };
+    sc.onerror = function () { if (xong) return; xong = true; clearTimeout(to); don(); DANG = false; LOI = 'Không kết nối được Google Sheet'; ve(); };
+    sc.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?headers=0&tqx=' + encodeURIComponent('responseHandler:' + cb + ';out:json') + '&sheet=' + encodeURIComponent(TAB) + '&_=' + Date.now();
+    document.head.appendChild(sc);
+  }
+    var MAU = {}, BANG_MAU = ['#2563eb', '#0891b2', '#7c3aed', '#db2777', '#ea580c', '#16a34a', '#ca8a04', '#475569', '#9333ea', '#0d9488'];
+  if (XEM_TRUOC) nhanDL(window.GS6_TIEN_KHOAN_TUI);
+
+  // gộp theo ngày: tiền tổ, theo máy, bình quân / người-ca (tổng tiền / tổng định biên các ca-máy có chạy)
+  function theoNgay(m) {
+    var o = {};
+    P.forEach(function (p) {
+      if (p.m !== m || p.mau) return;
+      var x = o[p.ngay] || (o[p.ngay] = { ngay: p.ngay, tien: 0, kg: 0, gio: 0, may: {}, cm: {}, n: 0, kmay: 0, tam: 0, ntam: 0, mt: {} });
+      x.tien += p.tien; if (!p.phu) { x.kg += p.kg; x.gio += p.gio; } x.n++;
+      if (p.tam) { x.tam += p.tien; x.ntam++; x.mt[p.may] = (x.mt[p.may] || 0) + p.tien; }   // v1.4: tạm tính sổ BCSX
+      x.may[p.may] = (x.may[p.may] || 0) + p.tien;
+      var k = p.ca + '|' + p.may; x.cm[k] = Math.max(x.cm[k] || 0, p.nguoi || 0);
+      if (p.nguon_dg !== 'dung_may') x.kmay++;
+    });
+    return Object.keys(o).sort().map(function (k) {
+      var x = o[k], db = 0; Object.keys(x.cm).forEach(function (c) { db += x.cm[c]; });
+      x.db = db; x.tnguoi = db ? x.tien / db : 0; x.dat = MOC ? x.tien >= MOC : null; return x;
+    });
+  }
+
+  // v1.3 (B1): ngày sổ BCSX Túi có số trong tháng m (đọc chung window.GS6_BCSX của Group 07)
+  function bcsxNgay(m) {
+    var bx = window.GS6_BCSX, rs = bx && bx.DS && bx.DS['Túi'], o = {};
+    (rs || []).forEach(function (r) { if (r && r.ngay && r.ngay.slice(0, 7) === m) o[r.ngay] = 1; });
+    return Object.keys(o).sort();
+  }
+  function choPhieu(m, ds) {   // ngày sổ BCSX có mà chưa có phiếu TK (Bravo)
+    var co = {}; ds.forEach(function (x) { co[x.ngay] = 1; });
+    return bcsxNgay(m).filter(function (d) { return !co[d]; });
+  }
+  function gop(ds, cho) {   // ngày có tiền + ngày chờ phiếu, theo thứ tự ngày
+    return ds.concat(cho.map(function (d) { return { ngay: d, cho: true, tien: 0, kg: 0, may: {} }; })).sort(function (a, b) { return a.ngay < b.ngay ? -1 : 1; });
+  }
+
+  function tile(k, v, h, cls) { return '<div class="bx-tile' + (cls ? ' ' + cls : '') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="h">' + h + '</div></div>'; }
+
+  function bieuDo(ds) {
+    if (!ds.length) return '<div class="bx-empty">Chưa có phiếu máy túi trong tháng này.</div>';
+    var coTam = ds.some(function (x) { return x.ntam; });
+    var W = 900, H = coTam ? 272 : 260, L = 46, R = 10, T = 18, B = coTam ? 46 : 34, max = Math.max(MOC * 1.15, Math.max.apply(null, ds.map(function (x) { return x.tien; })) * 1.12);
+    var bw = (W - L - R) / ds.length, y = function (v) { return T + (H - T - B) * (1 - v / max); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tiền khoán theo ngày"><defs><pattern id="tk8-soc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="#fff" opacity=".6"/></pattern></defs>';
+    var buoc = max > 6e6 ? 1e6 : 5e5;   // vạch trục 0,5 tr (hoặc 1 tr) – nhãn đơn vị triệu đồng
+    for (var v = 0; v <= max; v += buoc) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e6efe3"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" font-size="11" text-anchor="end" fill="#64748b">' + (v / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '</text>';
+    s += '<text x="4" y="' + (T - 6) + '" font-size="10.5" fill="#64748b">tr đ</text>';
+    ds.forEach(function (x, i) {
+      var cx = L + i * bw, w = Math.max(4, bw * 0.72), off = (bw - w) / 2, acc = y(0);
+      if (x.cho) {   // v1.3: sổ BCSX có số, Bravo chưa có phiếu TK
+        var hc = (H - T - B) * 0.3;
+        s += '<rect x="' + (cx + off) + '" y="' + (y(0) - hc) + '" width="' + w + '" height="' + hc + '" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"><title>' + dmyy(x.ngay) + ': sổ BCSX Túi đã có số, Bravo chưa có phiếu thống kê máy túi – chờ Thống kê nhập + duyệt phiếu</title></rect>';
+        s += '<text x="' + (cx + bw / 2) + '" y="' + (y(0) - hc - 5) + '" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">chờ phiếu TK</text>';
+        s += '<text x="' + (cx + bw / 2) + '" y="' + (H - B + 14) + '" font-size="10.5" text-anchor="middle" fill="#94a3b8">' + dmy(x.ngay) + '</text><text x="' + (cx + bw / 2) + '" y="' + (H - B + 27) + '" font-size="9.5" text-anchor="middle" fill="#cbd5e1">' + thu(x.ngay) + '</text>';
+        return;
+      }
+      // cột chồng theo máy
+      MAYS.forEach(function (mm) {
+        var v = x.may[mm] || 0; if (!v) return;
+        var vt = x.mt[mm] || 0, vc = v - vt, cl = MAU[mm] || '#64748b';
+        if (vc) { var h = (H - T - B) * vc / max; acc -= h; s += '<rect x="' + (cx + off) + '" y="' + acc + '" width="' + w + '" height="' + h + '" fill="' + cl + '" stroke="#fff" stroke-width="0.6"><title>' + dmyy(x.ngay) + ' · ' + may(mm) + ': ' + nf(vc) + ' đ (thống kê)</title></rect>'; }
+        if (vt) { var ht = (H - T - B) * vt / max; acc -= ht;   // v1.4: phần tạm tính – nhạt + kẻ sọc
+          s += '<rect x="' + (cx + off) + '" y="' + acc + '" width="' + w + '" height="' + ht + '" fill="' + cl + '" fill-opacity=".5" stroke="' + cl + '" stroke-dasharray="3 2"/><rect x="' + (cx + off) + '" y="' + acc + '" width="' + w + '" height="' + ht + '" fill="url(#tk8-soc)"><title>' + dmyy(x.ngay) + ' · ' + may(mm) + ': ' + nf(vt) + ' đ – TẠM TÍNH từ sổ BCSX Túi (chưa có phiếu thống kê)</title></rect>'; }
+      });
+      if (x.ntam) s += '<text x="' + (cx + bw / 2) + '" y="' + (H - B + 40) + '" font-size="9.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#1d4ed8">tạm tính</text>';
+      s += '<text x="' + (cx + bw / 2) + '" y="' + (acc - 4) + '" font-size="10.5" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" fill="' + (MOC ? (x.dat ? '#15803d' : '#b45309') : '#334155') + '">' + tr(x.tien) + '</text>';
+      s += '<text x="' + (cx + bw / 2) + '" y="' + (H - B + 14) + '" font-size="10.5" text-anchor="middle" fill="#334155">' + dmy(x.ngay) + '</text><text x="' + (cx + bw / 2) + '" y="' + (H - B + 27) + '" font-size="9.5" text-anchor="middle" fill="#94a3b8">' + thu(x.ngay) + '</text>';
+    });
+    if (MOC) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(MOC) + '" y2="' + y(MOC) + '" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - R) + '" y="' + (y(MOC) - 5) + '" font-size="11" font-weight="800" text-anchor="end" fill="#dc2626">Mốc vượt lương Min ≈ ' + tr(MOC) + ' tr/ngày</text>';
+    return '<div class="bx-chart">' + s + '</svg></div>';
+  }
+
+  function bangNgay(ds) {
+    var h = '<div class="bx-scroll"><table class="bx-tbl"><thead><tr><th>Ngày</th>' + MAYS.map(function (mm) { return '<th class="n"><span class="bx-sw" style="background:' + (MAU[mm] || '#64748b') + '"></span>' + may(mm) + '</th>'; }).join('') +
+      '<th class="n">Tổng tổ (đ)</th><th class="n">SL đạt (cái)</th><th class="n">Bình quân / người-ca</th>' + (MOC ? '<th>So mốc Min</th>' : '') + '</tr></thead><tbody>';
+    ds.slice().reverse().forEach(function (x) {
+      if (x.cho) { h += '<tr class="tk7-cho-r"><td>' + thu(x.ngay) + ' ' + dmyy(x.ngay) + '</td><td colspan="' + (MAYS.length + 4) + '">⏳ Chờ phiếu thống kê máy túi trong Bravo (sổ BCSX Túi đã có số ngày này) – Thống kê nhập + duyệt phiếu thì tự lên tiền khoán</td></tr>'; return; }
+      h += '<tr' + (x.ntam ? ' class="tk7-tam-r"' : '') + '><td>' + thu(x.ngay) + ' ' + dmyy(x.ngay) + (x.ntam ? ' <span class="tk7-tam" title="Chưa có phiếu thống kê – tạm tính từ sổ BCSX Túi; có phiếu TK sẽ tự thay">tạm tính</span>' : '') + (x.kmay ? ' <span class="tk7-co" title="Có phiếu dùng đơn giá tạm của máy khác">⚑</span>' : '') + '</td>' + MAYS.map(function (mm) { return '<td class="n">' + (x.may[mm] ? nf(x.may[mm]) : '–') + '</td>'; }).join('') +
+        '<td class="n"><b>' + nf(x.tien) + '</b></td><td class="n">' + nf(x.kg) + '</td><td class="n">' + (x.tnguoi ? nf(x.tnguoi) : '–') + '</td>' +
+        (MOC ? '<td><span class="bx-rag ' + (x.dat ? 'g' : x.tien >= MOC * 0.85 ? 'a' : 'r') + '">' + (x.dat ? 'Đạt' : 'Thiếu ' + tr(MOC - x.tien) + ' tr') + '</span></td>' : '') + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  function bangDonGia() {
+    var h = '<div class="bx-scroll" style="max-height:300px"><table class="bx-tbl"><thead><tr><th>Mã SP</th><th>Tên</th><th>Thao tác</th><th>Máy</th><th>Hiệu lực</th><th class="n">Đơn giá (đ / ĐVT)</th><th class="n">Năng suất ĐM</th><th class="n">Định biên / ca</th></tr></thead><tbody>';
+    (D.dg || []).forEach(function (g) {
+      h += '<tr><td class="bx-src">' + esc(g.ma) + '</td><td>' + esc(g.ten) + '</td><td>' + esc(g.tt) + '</td><td>' + esc(may(g.may)) + '</td><td>' + dmyy(g.hl) + '</td><td class="n"><b>' + nf(g.dg, 3) + '</b> <small>đ/' + esc(g.dvt || '?') + '</small></td><td class="n">' + nf(g.toc_do) + '</td><td class="n">' + nf(g.dinh_bien, 1) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  // V10.41 (28/11/2026, anh chốt): đơn giá ưu tiên 1 = mã + thao tác + máy; không có → ưu tiên 2 = mã + thao tác (hợp lệ, chỉ ghi chú);
+  // không có cả 2 → 0 đ: tóm tắt đỏ ở đầu khối + bảng chi tiết dưới biểu đồ. Dữ liệu cũ > 12 giờ → cảnh báo kiểm VPN / đồng bộ.
+  function thieuDG(m) {   // mã chưa có đơn giá: [{ma, ten, may, tt, phieu, kg, tu, den}]
+    var o = {};
+    P.forEach(function (p) {
+      if (p.m !== m || p.mau || p.nguon_dg !== 'khong_co') return;
+      var k = p.ma + '|' + p.may + '|' + p.tt, z = o[k] = o[k] || { ma: p.ma, ten: p.ten, may: p.may, tt: p.tt, phieu: 0, kg: 0, tu: p.ngay, den: p.ngay };
+      z.phieu++; z.kg += p.kg; if (p.ngay < z.tu) z.tu = p.ngay; if (p.ngay > z.den) z.den = p.ngay;
+    });
+    return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return b.kg - a.kg; });
+  }
+  function gioCu() {   // số giờ từ lúc tạo dữ liệu (M.tao_luc 'dd/mm/yyyy hh:mm')
+    var t = /^(\d\d)\/(\d\d)\/(\d{4}) (\d\d):(\d\d)/.exec(M.tao_luc || '');
+    return t ? (Date.now() - new Date(+t[3], t[2] - 1, +t[1], +t[4], +t[5]).getTime()) / 36e5 : 0;
+  }
+  function canhBao(m) {
+    var h = '', g = gioCu(), ds = thieuDG(m), sp = 0, kg = 0, o = {};
+    if (!XEM_TRUOC && g > 12) h += '<div class="bx-warn">⚠ <b>Dữ liệu cũ ' + nf(g) + ' giờ</b> (tạo lúc ' + esc(M.tao_luc) + ') – lịch đồng bộ 9h30 · 15h30 · 21h30 và lượt canh phiếu mới (7h–22h) chưa chạy được: kiểm tra máy chủ đồng bộ đang bật + VPN / kết nối Bravo.</div>';
+    ds.forEach(function (x) { sp += x.phieu; kg += x.kg; });
+    if (ds.length) h += '<div class="bx-warn" style="border-color:#fca5a5;background:#fef2f2;color:#991b1b">⛔ <b>' + ds.length + ' mã chưa có đơn giá thao tác – ' + sp + ' phiếu · ' + nf(kg) + ' cái đang tính 0 đ</b> (tiền tháng đang thiếu phần này). Chi tiết xem ghi chú dưới biểu đồ.</div>';
+    P.forEach(function (p) { if (p.m === m && !p.mau && p.nguon_dg === 'khac_may') { var k = p.ma + ' × ' + may(p.may), dm = maySD(p); o[k] = o[k] || [0, dm]; o[k][0]++; } });
+    var ks = Object.keys(o);
+    if (ks.length) h += '<div class="bx-note" style="margin:0 0 8px">ℹ Áp dụng <b>ưu tiên 2</b> (mã + thao tác, chưa khai riêng cho máy đang chạy): ' + ks.map(function (k) { return esc(k) + ' dùng đơn giá ' + esc(o[k][1] || 'máy khác') + ' (' + o[k][0] + ' phiếu)'; }).join(' · ') + '.</div>';
+    return h;
+  }
+  function maySD(p) {   // máy của dòng đơn giá được dùng (ưu tiên 2)
+    var r = (D.dg || []).filter(function (g) { return g.ma === p.ma && g.tt === p.tt && g.hl === p.hl_dg; })[0];
+    return r ? (r.may ? may(r.may) : 'không ghi máy') : '';
+  }
+  function ghiChuThieu(m) {
+    var ds = thieuDG(m);
+    if (!ds.length) return '<div class="bx-note" style="margin:6px 0 10px">✅ Tất cả phiếu ' + mLab(m) + ' đã có đơn giá thao tác.</div>';
+    var h = '<div class="tk7-thieu"><div class="tk7-thieu-t">⛔ Mã chưa có đơn giá thao tác trong Bravo – ' + mLab(m) + ' (tiền đang tính 0 đ)</div>' +
+      '<div class="bx-scroll"><table class="bx-tbl"><thead><tr><th>Mã SP</th><th>Tên</th><th>Thao tác</th><th>Máy chạy</th><th class="n">Số phiếu</th><th class="n">SL đạt</th><th>Ngày</th></tr></thead><tbody>';
+    var sp = 0, kg = 0;
+    ds.forEach(function (x) {
+      sp += x.phieu; kg += x.kg;
+      h += '<tr><td class="bx-src">' + esc(x.ma) + '</td><td>' + esc(x.ten) + '</td><td>' + esc(x.tt) + '</td><td>' + esc(may(x.may)) + '</td><td class="n">' + x.phieu + '</td><td class="n"><b>' + nf(x.kg) + '</b></td><td>' + dmyy(x.tu) + (x.den !== x.tu ? ' – ' + dmyy(x.den) : '') + '</td></tr>';
+    });
+    if (ds.length > 1) h += '<tr><td colspan="4"><b>Cộng</b></td><td class="n"><b>' + sp + '</b></td><td class="n"><b>' + nf(kg) + '</b></td><td></td></tr>';
+    return h + '</tbody></table></div><div class="tk7-thieu-g">Không có đơn giá cả ưu tiên 1 (mã + thao tác + máy) và ưu tiên 2 (mã + thao tác). Cần NS / PKH khai "Danh mục đơn giá thao tác" trong Bravo trước kỳ lương; khai xong, lần đồng bộ kế tiếp tự tính lại.</div></div>';
+  }
+
+  // v1.2: phiếu TK cuối trong Bravo ↔ ngày có trong dữ liệu → biết thiếu ngày do chưa nhập phiếu hay chờ đồng bộ
+  function trangThai() {
+    var t = M.tk_cuoi || {}, p3 = M.ngay_p3_cuoi || '', h = '';
+    if (t.ngay) {
+      h += 'Phiếu TK máy túi cuối trong Bravo: <b>' + thu(t.ngay) + ' ' + dmyy(t.ngay) + '</b>' + (t.nhap_luc ? ' (nhập ' + esc(t.nhap_luc.slice(0, 5) + ' ' + t.nhap_luc.slice(11)) + ')' : '');
+      if (p3 && p3 < t.ngay) h += ' · <span class="tk7-cho">dashboard mới có số đến ' + dmyy(p3) + ' – máy đồng bộ tự cập nhật trong khoảng 10–15 phút (7h–22h)</span>';
+      else h += ' · <span class="tk7-du">✓ đã có đủ số đến ngày phiếu cuối</span>';
+    } else if (t.loi) h += 'Lượt đồng bộ gần nhất chưa đọc được phiếu TK cuối trong Bravo (kiểm VPN).';
+    h += (h ? ' · ' : '') + 'Dữ liệu tạo lúc ' + esc(M.tao_luc || '–') + (M.nguon_chay === 'canh_phieu_moi' ? ' (lượt canh phiếu mới)' : '');
+    if (NAP_LUC) h += ' · trang đọc Sheet lúc ' + hms(NAP_LUC);
+    // v1.3 (B1): so sổ BCSX Túi ↔ phiếu TK Bravo trong tháng đang xem
+    var bn = bcsxNgay(ST.m), ds = theoNgay(ST.m), cho = choPhieu(ST.m, ds), ss = '';
+    var bvd = ''; P.forEach(function (p) { if (p.m === ST.m && !p.tam && p.ngay > bvd) bvd = p.ngay; });   // v1.4: ngày phiếu TK thật cuối
+    var tamD = ds.filter(function (x) { return x.ntam; }).map(function (x) { return x.ngay; });
+    if (bn.length) ss = '<div class="tk7-ss">📒 Sổ BCSX Túi có số đến <b>' + thu(bn[bn.length - 1]) + ' ' + dmyy(bn[bn.length - 1]) + '</b> · 🧾 phiếu TK Bravo đến <b>' + (bvd ? thu(bvd) + ' ' + dmyy(bvd) : '–') + '</b>' +
+      (tamD.length ? ' · <span class="tk7-tamc">⏳ ' + tamD.length + ' ngày TẠM TÍNH từ sổ BCSX: ' + tamD.map(dmy).join(', ') + '</span> (có phiếu TK sẽ tự thay)' : '') +
+      (cho.length ? ' → <span class="tk7-cho">' + cho.length + ' ngày chờ phiếu TK: ' + cho.map(dmy).join(', ') + '</span> (Thống kê nhập + duyệt phiếu máy túi trong Bravo thì tự lên, máy canh 10 phút/lần 7h–22h)' : (tamD.length ? '' : ' · <span class="tk7-du">✓ đủ phiếu cho mọi ngày sổ BCSX có số</span>')) + '</div>';
+    // v1.3 (C): lượt đồng bộ gần nhất bị lỗi (sync v1.2 ghi ô B1)
+    if (M.dg_cache) ss += '<div class="tk7-tb">Đơn giá dùng bảng lưu lúc ' + esc(M.dg_cache) + ' (lượt này không kết nối được Bravo).</div>';
+    var lo = LOI_DB && LOI_DB.loi ? '<div class="tk7-loi">⚠ Lượt đồng bộ lúc ' + esc(LOI_DB.luc || '') + ' bị lỗi (' + esc(LOI_DB.loi) + ') – số trên đây vẫn là lượt thành công gần nhất. Kiểm VPN / máy đồng bộ GS6.</div>' : '';
+    return '<div class="tk7-tt">' + h + ss + lo + (NAP_TB ? '<div class="tk7-tb">' + esc(NAP_TB) + '</div>' : '') + '</div>';
+  }
+
+  function khoi() {
+    if (!D) { nap(); return '<div class="bx-card tk7 tk8" id="tk8-khoi"><h3><span>💰 Tiền khoán làm được theo ngày – Tổ máy túi GSQV2</span></h3>' + (LOI ? '<div class="bx-warn">' + esc(LOI) + '</div>' : '<div class="bx-note">⏳ Đang tải dữ liệu tiền khoán…</div>') + '</div>'; }
+    var ds = theoNgay(ST.m), tong = 0, ngayDat = 0, tamT = 0, tamN = 0;
+    ds.forEach(function (x) { tong += x.tien; if (x.dat) ngayDat++; if (x.ntam) { tamT += x.tam; tamN++; } });
+    var ld = ds.length ? ds[ds.length - 1] : null, tb = ds.length ? tong / ds.length : 0, uoc = tb * CONG;
+    var hl = {}; P.forEach(function (p) { if (p.m === ST.m && p.hl_dg) hl[p.hl_dg] = 1; });
+    var h = '<div class="bx-card tk7 tk8" id="tk8-khoi"><h3><span>💰 Tiền khoán làm được theo ngày – Tổ máy túi GSQV2' + (XEM_TRUOC ? ' <span class="bx-preview">XEM TRƯỚC</span>' : '') + '</span>' +
+      '<span class="tk7-ctl"><button type="button" class="tk7-cn" data-tk8="cn"' + (DANG ? ' disabled' : '') + ' title="Đọc lại số mới nhất trên Sheet (máy đồng bộ tự cập nhật khi có phiếu TK mới, 7h–22h, 10 phút/lần)">' + (DANG ? '⏳ Đang cập nhật…' : '🔄 Cập nhật') + '</button><label>Tháng <select data-tk8="m">' + MONTHS.map(function (m) { return '<option value="' + m + '"' + (m === ST.m ? ' selected' : '') + '>' + mLab(m) + '</option>'; }).join('') + '</select></label></span></h3>';
+    h += '<div class="bx-note" style="margin:-4px 0 8px">Tiền khoán sản phẩm = <b>SL đạt phiếu thống kê × đơn giá thao tác Bravo (đ/túi, đ/cái)</b> – máy túi tự động + Bế Dakiou (bế + kiểm sau bế) + xoắn dây + máy xả 1 – ưu tiên 1 mã + thao tác + máy, không có thì ưu tiên 2 mã + thao tác. Ngày <b>chưa có phiếu thống kê</b> → <b>tạm tính</b> từ SL đạt sổ BCSX Túi × cùng đơn giá (cột kẻ sọc), có phiếu TK thì tự thay. Số <b>tham khảo</b> để tổ theo dõi hằng ngày – <b>không thay bảng lương</b> (lương thật còn theo hệ số tay nghề, đánh giá, JOB / mẫu, công nhật, bù Min).</div>';
+    h += trangThai();
+    h += canhBao(ST.m);
+    h += '<div class="bx-tiles tk7-tiles">';
+    h += tile(ld ? 'Ngày gần nhất · ' + thu(ld.ngay) + ' ' + dmyy(ld.ngay) : 'Ngày gần nhất', ld ? tr(ld.tien) + ' <small>tr đ</small>' : '–',
+      ld ? (MOC ? (ld.dat ? '<span class="bx-rag g">Đạt mốc Min</span>' : '<span class="bx-rag r">Thiếu ' + tr(MOC - ld.tien) + ' tr</span>') + ' · ' : '') + '≈ ' + nf(ld.tnguoi) + ' đ / người-ca' + (ld.ntam ? ' · <span class="tk7-tam">tạm tính</span>' : '') : 'Chưa có phiếu', MOC ? (ld && ld.dat ? 'ok' : 'low') : '');
+    h += tile('Lũy kế ' + mLab(ST.m), tr(tong) + ' <small>tr đ</small>', ds.length + ' ngày có sản xuất' + (M.doi_chieu && M.doi_chieu.thang === ST.m ? ' · bảng lương (máy túi + Bế) ' + tr(M.doi_chieu.bang_luong) + ' tr' : '') + (tamN ? '<br><span class="tk7-tam">trong đó tạm tính ' + tr(tamT) + ' tr · ' + tamN + ' ngày</span>' : ''));
+    h += tile('Bình quân / ngày có SX', tr(tb) + ' <small>tr đ</small>', MOC ? 'Mốc Min ≈ ' + tr(MOC) + ' tr/ngày · đạt ' + ngayDat + '/' + ds.length + ' ngày' : 'Chưa đặt mốc lương Min');
+    h += tile('Nếu giữ nhịp này ' + CONG + ' công', tr(uoc) + ' <small>tr đ</small>', MOC ? (uoc >= MOC * CONG ? '<span class="bx-rag g">Vượt tổng Min</span>' : '<span class="bx-rag a">Còn thiếu ' + tr(MOC * CONG - uoc) + ' tr so với tổng Min</span>') : '');
+    h += '</div>';
+    h += '<div class="bx-legend" style="margin-top:10px">' + MAYS.map(function (mm) { return '<span><i style="background:' + (MAU[mm] || '#64748b') + '"></i>' + may(mm) + '</span>'; }).join('') + '<span><i class="tk7-sw-tam"></i>Tạm tính – sổ BCSX (chưa có phiếu TK)</span>' + (MOC ? '<span><i class="dash" style="border-top-color:#dc2626"></i>Mốc vượt lương Min</span><span>Số trên cột: <b style="color:#15803d">xanh</b> = đạt mốc · <b style="color:#b45309">cam</b> = chưa đạt</span>' : '<span>Số trên cột = tiền cả tổ trong ngày (triệu đồng)</span>') + '</div>';
+    var dsg = gop(ds, choPhieu(ST.m, ds));   // v1.3 (B1): kèm ngày chờ phiếu TK
+    h += bieuDo(dsg);
+    h += ghiChuThieu(ST.m);
+    h += '<details class="tk7-det" open><summary>Bảng theo ngày × máy</summary>' + bangNgay(dsg) + '</details>';
+    h += '<details class="tk7-det"><summary>Đơn giá thao tác đang dùng (Bravo – hiệu lực ' + Object.keys(hl).sort().map(dmyy).join(', ') + ')</summary>' + bangDonGia() + '</details>';
+    var cho = (M.cho_phieu || []).filter(function (mm) { return !P.some(function (p) { return p.m === ST.m && p.may_goc === mm; }); });
+    h += '<div class="bx-note">Cách đọc: <b>Bình quân / người-ca</b> = tiền tổ ÷ tổng định biên các ca-máy có chạy (định biên lấy từ danh mục đơn giá: thợ chính + thợ phụ + công nhân; máy túi tự động thường 4 người, QX260 3 người). ' +
+      '<b>Bế Dakiou</b> = bế (BE-13) + kiểm sau bế (KIEM-06, ghi ở máy Thủ công PX túi) như bảng lương; SL đạt chỉ tính 1 lần. ' +
+      (cho.length ? '<b>Chưa có phiếu TK trong Bravo ' + mLab(ST.m) + ':</b> ' + cho.map(may).join(', ') + ' – Thống kê nhập phiếu thì lượt đồng bộ kế tiếp tự tính. ' : '') +
+      'Không đặt mốc lương Min (anh chốt 30/11/2026 – thêm khi Nhân sự cho số). ' +
+      'Đối chiếu T10: tính lại 6 máy túi tự động + Bế Dakiou = 301.003.024 đ ↔ bảng lương 301.002.988 đ (lệch 36 đ do làm tròn từng phiếu); máy xả 1 trên bảng lương 9,52 tr không có phiếu TK trong Bravo nên chưa tính. ' +
+      'Cập nhật: theo lịch đồng bộ sau P3 (9h · 15h · 21h) + lượt canh phiếu mới; trang tự đọc lại khi mở tab Túi và 10 phút/lần khi đang mở; cần VPN ở máy đồng bộ. Ngày / phần thống kê chưa có → tạm tính từ SL đạt sổ BCSX Túi × cùng đơn giá (cột kẻ sọc), có phiếu TK thì tự thay (lịch GS6_Tam_Tinh_Tui 10 phút/lần khi sổ đổi). Số chính thức chỉ có khi Thống kê đã nhập + duyệt phiếu TK trong Bravo.</div>';
+    return h + '</div>';
+  }
+
+  function gan() {
+    var host = document.getElementById('bcsx'); if (!host) return;   // luôn tìm lại – Group 07 có thể đã thay nút #bcsx
+    var on = host.querySelector('[data-bx-tab="Túi"].on'), body = host.querySelector('#bx-body');
+    var moiMo = !!on && !TAB_ON; TAB_ON = !!on;
+    var bx = window.GS6_BCSX, moiBx = !!(bx && bx.luc && bx.luc !== LUC_BX); if (bx && bx.luc) LUC_BX = bx.luc;   // v1.3: sổ BCSX vừa có số mới
+    if ((moiMo || (moiBx && TAB_ON)) && D && !XEM_TRUOC && Date.now() - NAP_LUC > 30000) setTimeout(function () { nap(true); }, 0);   // mở tab Túi / sổ BCSX mới → đọc lại Sheet
+    if (!on || !body) return;
+    var k = body.querySelector('#tk8-khoi');
+    if (k) { if (moiBx) ve(); return; }   // đã có khối: chỉ vẽ lại khi sổ BCSX đổi (cập nhật ngày "chờ phiếu TK")
+    var w = document.createElement('div'); w.innerHTML = khoi();
+    body.insertBefore(w.firstChild, body.firstChild);
+  }
+  function ve() { var k = document.getElementById('tk8-khoi'); if (!k) return gan(); var w = document.createElement('div'); w.innerHTML = khoi(); k.parentNode.replaceChild(w.firstChild, k); }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-tk8="cn"]') : null; if (!t) return;
+    ev.preventDefault(); ev.stopPropagation(); nap(true);
+  }, true);
+  setInterval(function () {   // đang mở tab Túi (trang không ẩn) → đọc lại 10 phút/lần
+    if (!document.hidden && TAB_ON && D && !XEM_TRUOC) nap(true);
+  }, 600000);
+  document.addEventListener('change', function (ev) {
+    var t = ev.target; if (!t || !t.getAttribute || t.getAttribute('data-tk8') !== 'm') return;
+    ev.stopPropagation(); ST.m = t.value; save(); ve();
+  }, true);
+  // v1.3 (A): canh nút CHA của #bcsx cả cây (bắt được cả lúc Group 07 thay nút #bcsx khi nạp LIVE / sổ BCSX mới) + dò dự phòng 2 giây
+  var hen = 0;
+  function henGan() { if (hen) return; hen = setTimeout(function () { hen = 0; gan(); }, 60); }
+  function batDau() {
+    var host = document.getElementById('bcsx'); if (!host || !host.parentNode) return setTimeout(batDau, 500);
+    new MutationObserver(henGan).observe(host.parentNode, { childList: true, subtree: true });
+    setInterval(function () { if (!document.hidden) gan(); }, 2000);
+    gan();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', batDau); else batDau();
+  window.GS6_G07_TIEN_KHOAN_TUI = { ve: ve, theoNgay: theoNgay, nap: nap };
 })();
 
 </script>
